@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Wassisto - AI-powered WhatsApp Business solution for Indian businesses. Automate customer support, boost sales, and scale your business 24/7.">
+    <meta name="keywords" content="WhatsApp Business, AI Agent, Business Automation, Customer Support, India">
+    <meta name="author" content="Wassisto">
+    <title>Wassisto - AI WhatsApp Business Solution for Indian Businesses</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #1F2A3A;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F1F1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #075E54;
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid #E8EDF2;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(7, 94, 84, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(7, 94, 84, 0); }
+        }
+
+        .logo-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+        .logo-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-text p {
+            font-size: 11px;
+            color: #6B7280;
+        }
+
+        /* Navigation Links - Moving Buttons */
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #5A6B7A;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            transition: width 0.3s;
+        }
+        .nav-link:hover {
+            color: #075E54;
+            transform: translateY(-2px);
+        }
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(7, 94, 84, 0.05) 1%, transparent 1%);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+        @keyframes moveBackground {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, 50px); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #D1FAE5;
+            padding: 8px 20px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+            animation: slideInDown 0.6s ease;
+        }
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-badge span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #075E54;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #5A6B7A;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #E8EDF2;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #1F2A3A 0%, #075E54 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-header p {
+            font-size: 18px;
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: white;
+            border-radius: 24px;
+            transition: all 0.3s;
+            border: 1px solid #E8EDF2;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #075E54;
+            margin-bottom: 12px;
+        }
+        .stat-label {
+            font-size: 15px;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .feature-card {
+            padding: 40px 32px;
+            background: white;
+            border: 1px solid #E8EDF2;
+            border-radius: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            border-color: #075E54;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #F0FDF4 0%, #D1FAE5 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .feature-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: #075E54;
+        }
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1F2A3A;
+        }
+        .feature-card p {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.6;
+        }
+
+        /* Business Details Section */
+        .business-details {
+            background: linear-gradient(135deg, #FAFBFC 0%, #FFFFFF 100%);
+            border-radius: 32px;
+            padding: 60px;
+            margin: 40px 0;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        .detail-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 20px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .detail-item:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transform: translateX(5px);
+        }
+        .detail-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .detail-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: white;
+        }
+        .detail-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1F2A3A;
+            margin-bottom: 8px;
+        }
+        .detail-content p {
+            font-size: 14px;
+            color: #6B7280;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .pricing-card {
+            background: white;
+            border: 1px solid #E8EDF2;
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border-color: #075E54;
+            box-shadow: 0 20px 40px rgba(7, 94, 84, 0.15);
+            transform: scale(1.05);
+            z-index: 1;
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+        .pricing-card h3 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .price {
+            font-size: 52px;
+            font-weight: 800;
+            color: #075E54;
+            margin-bottom: 12px;
+        }
+        .price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: #6B7280;
+        }
+        .pricing-features {
+            list-style: none;
+            margin: 28px 0;
+            text-align: left;
+        }
+        .pricing-features li {
+            padding: 10px 0;
+            font-size: 14px;
+            color: #5A6B7A;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .testimonial-card {
+            background: white;
+            border: 1px solid #E8EDF2;
+            border-radius: 24px;
+            padding: 40px 32px;
+            transition: all 0.3s;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .testimonial-text {
+            font-size: 15px;
+            color: #4B5563;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .author-avatar {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .author-info h5 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1F2A3A;
+        }
+        .author-info p {
+            font-size: 12px;
+            color: #6B7280;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1F2A3A;
+        }
+        .about-text p {
+            font-size: 16px;
+            color: #6B7280;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .about-stat {
+            text-align: center;
+            padding: 20px;
+            background: #FAFBFC;
+            border-radius: 16px;
+        }
+        .about-stat .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #075E54;
+        }
+        .about-stat .label {
+            font-size: 13px;
+            color: #6B7280;
+            margin-top: 8px;
+        }
+        .about-image {
+            background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+            border-radius: 32px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+        .about-image svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .contact-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .contact-details {
+            margin-top: 30px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: #FAFBFC;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: #F0FDF4;
+        }
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #075E54;
+        }
+        .contact-text h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .contact-text p {
+            font-size: 14px;
+            color: #6B7280;
+        }
+        .contact-form {
+            background: #FAFBFC;
+            padding: 40px;
+            border-radius: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #E8EDF2;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #075E54;
+            box-shadow: 0 0 0 3px rgba(7, 94, 84, 0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1F2A3A;
+            color: white;
+            padding: 60px 40px 40px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-logo .logo-icon {
+            margin-bottom: 20px;
+        }
+        .footer-logo p {
+            font-size: 13px;
+            color: #9CA3AF;
+            line-height: 1.6;
+        }
+        .footer-links h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .footer-links a {
+            display: block;
+            color: #9CA3AF;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .footer-links a:hover {
+            color: #25D366;
+            transform: translateX(5px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid, .features-grid, .pricing-grid, .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-content, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .stats-grid, .features-grid, .pricing-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 60px 20px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .section {
+                padding: 40px 0;
+            }
+            .business-details {
+                padding: 30px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation with Moving Buttons -->
+    <nav class="navbar">
+        <div class="logo" onclick="scrollToTop()">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="white">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.277-.582c.948.596 2.003.928 3.098.928h.002c3.18 0 5.767-2.587 5.768-5.766.001-3.18-2.585-5.761-5.766-5.761z"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <h1>Wassisto</h1>
+                <p>WhatsApp AI Agent</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" onclick="scrollToSection('home')">🏠 Home</a>
+            <a class="nav-link" onclick="scrollToSection('about')">📖 About</a>
+            <a class="nav-link" onclick="scrollToSection('contact')">📞 Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#075E54" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <span>✨ AI-Powered WhatsApp Business Solution</span>
+        </div>
+        <h1>Scale Your Business with<br><span>WhatsApp AI Agent</span></h1>
+        <p>Join 10,000+ Indian businesses using Wassisto to automate customer conversations, boost sales, and provide 24/7 support — all through WhatsApp.</p>
+    </section>
+
+    <div class="container">
+        <!-- Stats Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Trusted by Businesses Across India 🇮🇳</h2>
+                <p>Numbers speak louder than words — here's what we've achieved together</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Active Businesses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5M+</div>
+                    <div class="stat-label">Messages Processed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">AI Support</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Powerful Features for Modern Businesses</h2>
+                <p>Everything you need to automate customer conversations and scale your business</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                        </svg>
+                    </div>
+                    <h3>🤖 24/7 AI Customer Support</h3>
+                    <p>Never miss a customer query again. Our AI handles customer questions automatically, anytime, anywhere, reducing response time by 90%.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>📦 Smart Order Processing</h3>
+                    <p>Automate order taking, tracking, and updates. Let customers place orders directly through WhatsApp with zero manual intervention.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9-4-18-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h3>🎯 Lead Generation</h3>
+                    <p>Capture, qualify, and nurture leads automatically. Convert conversations into customers with smart AI-powered sales funnel.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3>📊 Analytics Dashboard</h3>
+                    <p>Track performance, customer satisfaction, and ROI with real-time analytics and detailed reports on your dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>📢 Broadcast Messages</h3>
+                    <p>Send promotional messages, updates, and newsletters to your entire customer base with just one click.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2z"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>🌐 Multi-Language Support</h3>
+                    <p>Communicate in Hindi, English, and multiple regional languages to serve all customers across India.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Details Section -->
+        <div class="business-details">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <h2>Why Choose Wassisto? 🤔</h2>
+                <p>Built specifically for Indian businesses with local support and compliance</p>
+            </div>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h4>🇮🇳 Made for India</h4>
+                        <p>Designed specifically for Indian businesses with local payment methods (UPI, NetBanking), regional languages (Hindi, Marathi, Tamil, Telugu, Bengali), and full compliance with Indian regulations (IT Act, PDP Bill).</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="9" y1="21" x2="9" y2="9"/>
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h4>✅ WhatsApp Official Partner</h4>
+                        <p>Official WhatsApp Business API provider with guaranteed deliverability, high message limits, and full compliance with WhatsApp policies.</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h4>🕐 24/7 Local Support</h4>
+                        <p>Indian support team available round the clock via phone, email, and WhatsApp to help you with any issues or questions instantly.</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <div class="detail-content">
+                        <h4>⭐ Trusted by 10,000+ Businesses</h4>
+                        <p>Join thousands of successful Indian businesses from e-commerce, education, healthcare, real estate, and hospitality sectors already using Wassisto to grow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>About Wassisto 📖</h3>
+                    <p>Wassisto is India's leading AI-powered WhatsApp Business solution provider. Founded in 2023, we've helped over 10,000 businesses across India automate their customer conversations and boost sales.</p>
+                    <p>Our mission is to empower Indian businesses with cutting-edge AI technology that makes customer communication effortless, instant, and scalable. We believe that every business, regardless of size, should have access to enterprise-grade automation tools.</p>
+                    <p>With Wassisto, you can provide 24/7 customer support, automate order processing, generate leads, and analyze customer behavior — all through WhatsApp, India's most loved messaging platform.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="number">2023</div>
+                            <div class="label">Year Founded</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="number">50+</div>
+                            <div class="label">Team Members</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="number">25+</div>
+                            <div class="label">Cities Covered</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="number">98%</div>
+                            <div class="label">Customer Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                        <path d="M12 2a10 10 0 0 0-10 10c0 4.2 2.6 7.8 6.3 9.3.3.1.6-.1.6-.4v-1.7c-2.6.6-3.1-1.1-3.1-1.1-.4-1.1-1-1.4-1-1.4-.8-.6.1-.6.1-.6.9.1 1.4 1 1.4 1 .8 1.4 2.1 1 2.6.8.1-.6.3-1 .5-1.2-2-.2-4.1-1-4.1-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.4 0 3.4-2.1 4.2-4.1 4.4.3.3.6.8.6 1.6v2.4c0 .3.3.5.6.4 3.7-1.5 6.3-5.1 6.3-9.3a10 10 0 0 0-10-10z"/>
+                    </svg>
+                    <h3 style="margin-top: 20px;">Building the Future of Business Communication</h3>
+                    <p style="margin-top: 10px;">Empowering Indian businesses with AI</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing 💰</h2>
+                <p>Choose the plan that fits your business needs. No hidden fees.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">₹0<span>/month</span></div>
+                    <p style="font-size: 13px; color: #6B7280; margin-bottom: 20px;">Perfect for businesses just starting</p>
+                    <ul class="pricing-features">
+                        <li>✓ Up to 500 messages/month</li>
+                        <li>✓ Basic AI responses</li>
+                        <li>✓ 1 WhatsApp number</li>
+                        <li>✓ Email support</li>
+                        <li>✓ 7-day chat history</li>
+                        <li>✓ Basic analytics</li>
+                    </ul>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="popular-badge">🌟 Most Popular</div>
+                    <h3>Professional</h3>
+                    <div class="price">₹1,999<span>/month</span></div>
+                    <p style="font-size: 13px; color: #6B7280; margin-bottom: 20px;">For growing businesses</p>
+                    <ul class="pricing-features">
+                        <li>✓ Up to 10,000 messages/month</li>
+                        <li>✓ Advanced AI with custom training</li>
+                        <li>✓ 3 WhatsApp numbers</li>
+                        <li>✓ Priority support (24/7)</li>
+                        <li>✓ 90-day chat history</li>
+                        <li>✓ Advanced analytics dashboard</li>
+                        <li>✓ Broadcast messaging</li>
+                        <li>✓ Multi-language support</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <p style="font-size: 13px; color: #6B7280; margin-bottom: 20px;">For large enterprises</p>
+                    <ul class="pricing-features">
+                        <li>✓ Unlimited messages</li>
+                        <li>✓ Custom AI model training</li>
+                        <li>✓ Unlimited WhatsApp numbers</li>
+                        <li>✓ Dedicated account manager</li>
+                        <li>✓ Unlimited chat history</li>
+                        <li>✓ Custom integrations (CRM, ERP)</li>
+                        <li>✓ SLA guarantee (99.99%)</li>
+                        <li>✓ On-premise deployment option</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>What Business Owners Say 💬</h2>
+                <p>Don't just take our word for it — hear from our happy customers</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "⭐️⭐️⭐️⭐️⭐️<br>Wassisto has transformed our customer service! We're now able to respond to customers instantly, 24/7. Our sales have increased by 40% in just 3 months. The AI is incredibly smart and handles 80% of queries automatically."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RK</div>
+                        <div class="author-info">
+                            <h5>Rahul Khanna</h5>
+                            <p>Founder, FashionHub India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "⭐️⭐️⭐️⭐️⭐️<br>Setup was super easy - within a day, we had our WhatsApp AI agent running. Customer satisfaction has never been higher. My team can now focus on complex issues while AI handles the rest. Best investment ever!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div class="author-info">
+                            <h5>Priya Sharma</h5>
+                            <p>Owner, HealthFirst Clinic</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "⭐️⭐️⭐️⭐️⭐️<br>The analytics dashboard is a game-changer! I can see exactly how many customers we're engaging, response times, and conversion rates. Wassisto has helped us reduce response time from hours to seconds!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h5>Amit Mehta</h5>
+                            <p>CEO, TechSolutions India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch 📞</h3>
+                    <p style="color: #6B7280; margin-bottom: 30px;">Have questions? We'd love to hear from you. Our team is here to help you 24/7.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone</h4>
+                                <p>+91 7505318979</p>
+                                <p>Mon-Sat, 9 AM - 9 PM</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>wassisto26@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Office Address</h4>
+                                <p>Tejgarhi, ajanta colony<br>Meerut - 250004, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 24px;">Send us a Message ✉️</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Your Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" style="width: 100%; padding: 14px; background: linear-gradient(135deg, #075E54 0%, #128C7E 100%); color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s;">Send Message →</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon" style="margin-bottom: 20px;">
+                    <svg viewBox="0 0 24 24" fill="white">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.277-.582c.948.596 2.003.928 3.098.928h.002c3.18 0 5.767-2.587 5.768-5.766.001-3.18-2.585-5.761-5.766-5.761z"/>
+                    </svg>
+                </div>
+                <p>AI-powered WhatsApp Business solution for Indian businesses. Automate, scale, and grow with Wassisto.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a onclick="scrollToSection('home')">Features</a>
+                <a onclick="scrollToSection('pricing')">Pricing</a>
+                <a>Integrations</a>
+                <a>API Documentation</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a onclick="scrollToSection('about')">About Us</a>
+                <a>Blog</a>
+                <a>Careers</a>
+                <a>Press</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a>Privacy Policy</a>
+                <a>Terms of Service</a>
+                <a>GDPR Compliance</a>
+                <a onclick="scrollToSection('contact')">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Wassisto. All rights reserved. Made with ❤️ for Indian businesses.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Contact form alert
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! Our team will get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.feature-card, .stat-card, .pricing-card, .testimonial-card, .detail-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = parseInt(counter.innerText);
+            let count = 0;
+            const updateCount = () => {
+                if (count < target) {
+                    count += Math.ceil(target / 50);
+                    if (count > target) count = target;
+                    counter.innerText = count.toLocaleString() + (target > 1000 ? '+' : '');
+                    setTimeout(updateCount, 30);
+                }
+            };
+            
+            const observerCounter = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateCount();
+                        observerCounter.unobserve(entry.target);
+                    }
+                });
+            });
+            observerCounter.observe(counter);
+        });
+    </script>
+</body>
+</html>
